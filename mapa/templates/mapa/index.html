@@ -1,0 +1,41 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        CDMX en tus manos
+    </title>
+
+    <!-- Esto es para el css de leaflet (mapa)-->
+    <link 
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+
+    <!-- Esto es para mi css personalizado-->
+    <link rel="stylesheet" href="{% static 'mapa/styles.css' %}">
+    
+</head>
+<body>
+    <h1>Lugares turísticos en la CDMX</h1>
+    <div id="map"></div>
+
+    {{ lugares|json_script:"lugares-data" }}
+
+    <!-- Leaflet-->
+    <script 
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="">
+    </script>
+
+    <!-- Vinculacion del archivo JS-->
+    {% load static %}
+    <script src="{% static 'mapa/mapa.js' %}"></script>
+
+</body>
+</html>
