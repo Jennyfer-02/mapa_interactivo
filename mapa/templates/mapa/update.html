@@ -1,0 +1,16 @@
+{% extends "mapa/punto.html" %}
+
+{% block title %}
+    Editar ubicación: {{ object.nombre }}
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Actualizar ubicación</button>
+       
+    </form>
+</div>
+{% endblock %}

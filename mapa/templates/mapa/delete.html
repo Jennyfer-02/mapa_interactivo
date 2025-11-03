@@ -1,0 +1,23 @@
+{% extends "mapa/punto.html" %}
+
+{% block title %}
+    Confirmar eliminación {{ object.nombre }}
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <form method="post">
+        {% csrf_token %}
+        <h1>¿Estas seguro que quieres eliminar {{ object.nombre }} ?</h1>
+        
+        <p>Descripción: {{ object.descripcion }}</p>
+        <p>Categoría: {{ object.tipo }}</p>
+        <p>Latitud: {{ object.latitud }}</p>
+        <p>Longitud: {{ object.longitud }}</p>    
+        <p>Esta acción no se puede cambiar</p>
+
+        <button type="submit">Sí, eliminar</button>
+        <a href="{% url  'mapa' %}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

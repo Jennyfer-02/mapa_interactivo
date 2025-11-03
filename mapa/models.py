@@ -7,6 +7,7 @@ class punto(models.Model) :
     descripcion = models.TextField(blank=True, null=True)
     latitud = models.FloatField()
     longitud = models.FloatField()
+    tipo = models.CharField(max_length=50, default='desconocido')
 
 def __str__(self): 
     return f"{self.nombre} - {self.descripcion}" 

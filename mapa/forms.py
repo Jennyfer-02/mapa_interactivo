@@ -4,4 +4,4 @@ from .models import punto
 class puntoForm(forms.ModelForm): 
     class Meta: 
         model = punto 
-        fields = ['nombre', 'descripcion', 'latitud', 'longitud']
+        fields = ['nombre', 'descripcion', 'latitud', 'longitud', 'tipo' ]
